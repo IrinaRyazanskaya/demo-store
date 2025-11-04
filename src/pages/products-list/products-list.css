@@ -22,8 +22,7 @@
 
 .products-page__title {
   margin: 0;
-  font-size: 32px;
-  font-weight: 700;
+  visibility: hidden;
 }
 
 .products-page__create-button {
