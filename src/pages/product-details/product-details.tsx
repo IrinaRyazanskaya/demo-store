@@ -93,10 +93,7 @@ export function ProductDetailsPage() {
       )}
 
       {isProductIdValid && product && (
-        <ProductDetailsCard
-          product={product}
-          errorMessage={status === "failed" ? error : null}
-        />
+        <ProductDetailsCard product={product} errorMessage={status === "failed" ? error : null} />
       )}
     </main>
   );

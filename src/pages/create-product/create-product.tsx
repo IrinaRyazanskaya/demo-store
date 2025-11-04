@@ -145,9 +145,7 @@ export function CreateProductPage() {
               minLength={3}
             />
             {getFieldError("title") && (
-              <span className="create-product__error">
-                {getFieldError("title")}
-              </span>
+              <span className="create-product__error">{getFieldError("title")}</span>
             )}
           </div>
 
@@ -169,9 +167,7 @@ export function CreateProductPage() {
               required
             />
             {getFieldError("price") && (
-              <span className="create-product__error">
-                {getFieldError("price")}
-              </span>
+              <span className="create-product__error">{getFieldError("price")}</span>
             )}
           </div>
 
@@ -193,9 +189,7 @@ export function CreateProductPage() {
               minLength={2}
             />
             {getFieldError("category") && (
-              <span className="create-product__error">
-                {getFieldError("category")}
-              </span>
+              <span className="create-product__error">{getFieldError("category")}</span>
             )}
           </div>
 
@@ -216,9 +210,7 @@ export function CreateProductPage() {
               required
             />
             {getFieldError("image") && (
-              <span className="create-product__error">
-                {getFieldError("image")}
-              </span>
+              <span className="create-product__error">{getFieldError("image")}</span>
             )}
           </div>
 
@@ -240,9 +232,7 @@ export function CreateProductPage() {
               rows={4}
             />
             {getFieldError("description") && (
-              <span className="create-product__error">
-                {getFieldError("description")}
-              </span>
+              <span className="create-product__error">{getFieldError("description")}</span>
             )}
           </div>
 

@@ -41,9 +41,7 @@ export function ProductDetailsCard({ product, errorMessage = null }: ProductDeta
         <div className="product-details-card__meta">
           <div className="product-details-card__meta-item">
             <span className="product-details-card__meta-term">Цена</span>
-            <span className="product-details-card__meta-value">
-              ${product.price.toFixed(2)}
-            </span>
+            <span className="product-details-card__meta-value">${product.price.toFixed(2)}</span>
           </div>
 
           <div className="product-details-card__meta-item">
@@ -52,11 +50,7 @@ export function ProductDetailsCard({ product, errorMessage = null }: ProductDeta
           </div>
         </div>
 
-        {hasError && (
-          <p className="product-details-card__inline-error">
-            {errorMessage}
-          </p>
-        )}
+        {hasError && <p className="product-details-card__inline-error">{errorMessage}</p>}
       </div>
     </section>
   );

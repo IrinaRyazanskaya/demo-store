@@ -1,11 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-import {
-  createProduct,
-  deleteProduct,
-  fallbackMessages,
-  updateProduct,
-} from "./thunks";
+import { createProduct, deleteProduct, fallbackMessages, updateProduct } from "./thunks";
 import type { AsyncStatus, ProductId } from "./types";
 
 type ProductsMutationsState = {

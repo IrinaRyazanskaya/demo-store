@@ -34,9 +34,15 @@ const selectProductsEntitiesState = createSelector(
   (state) => state.entities as ProductsEntitiesState,
 );
 const selectProductsListState = createSelector(selectProductsState, (state) => state.list);
-const selectProductsFavoritesState = createSelector(selectProductsState, (state) => state.favorites);
+const selectProductsFavoritesState = createSelector(
+  selectProductsState,
+  (state) => state.favorites,
+);
 const selectProductsDetailsState = createSelector(selectProductsState, (state) => state.details);
-const selectProductsMutationsState = createSelector(selectProductsState, (state) => state.mutations);
+const selectProductsMutationsState = createSelector(
+  selectProductsState,
+  (state) => state.mutations,
+);
 
 const selectAllProducts = createSelector(selectProductsEntitiesState, (state) => {
   return state.allIds
@@ -49,10 +55,7 @@ const selectProductEntities = createSelector(selectProductsEntitiesState, (state
 const selectProductIds = createSelector(selectProductsEntitiesState, (state) => state.allIds);
 
 const selectProductById = createSelector(
-  [
-    selectProductsEntitiesState,
-    (_: RootState, productId: ProductId) => productId,
-  ],
+  [selectProductsEntitiesState, (_: RootState, productId: ProductId) => productId],
   (state, productId) => state.byId[productId],
 );
 
@@ -63,9 +66,12 @@ const selectSearchQuery = createSelector(selectProductsListState, (state) => sta
 const selectCategoryFilter = createSelector(selectProductsListState, (state) => state.category);
 
 const selectLikedIds = createSelector(selectProductsFavoritesState, (state) => state.likedIds);
-const selectFavoriteProducts = createSelector([selectAllProducts, selectLikedIds], (products, likes) => {
-  return products.filter((product) => Boolean(likes[product.id]));
-});
+const selectFavoriteProducts = createSelector(
+  [selectAllProducts, selectLikedIds],
+  (products, likes) => {
+    return products.filter((product) => Boolean(likes[product.id]));
+  },
+);
 
 const selectProductsByPrimaryFilter = createSelector(
   [selectFilter, selectAllProducts, selectFavoriteProducts],
@@ -81,8 +87,7 @@ const selectVisibleProducts = createSelector(
     return products.filter((product) => {
       const matchesCategory = category === "all" || product.category === category;
       const matchesSearch =
-        normalizedQuery.length === 0 ||
-        product.title.toLowerCase().includes(normalizedQuery);
+        normalizedQuery.length === 0 || product.title.toLowerCase().includes(normalizedQuery);
       return matchesCategory && matchesSearch;
     });
   },
@@ -102,53 +107,38 @@ const selectCreateStatus = createSelector(
   selectProductsMutationsState,
   (state) => state.createStatus,
 );
-const selectCreateError = createSelector(selectProductsMutationsState, (state) => state.createError);
+const selectCreateError = createSelector(
+  selectProductsMutationsState,
+  (state) => state.createError,
+);
 
 const selectProductUpdateStatus = createSelector(
-  [
-    selectProductsMutationsState,
-    (_: RootState, productId: ProductId) => productId,
-  ],
+  [selectProductsMutationsState, (_: RootState, productId: ProductId) => productId],
   (state, productId) => state.updateStatusById[productId] ?? "idle",
 );
 
 const selectProductUpdateError = createSelector(
-  [
-    selectProductsMutationsState,
-    (_: RootState, productId: ProductId) => productId,
-  ],
+  [selectProductsMutationsState, (_: RootState, productId: ProductId) => productId],
   (state, productId) => state.updateErrorById[productId] ?? null,
 );
 
 const selectProductDeleteStatus = createSelector(
-  [
-    selectProductsMutationsState,
-    (_: RootState, productId: ProductId) => productId,
-  ],
+  [selectProductsMutationsState, (_: RootState, productId: ProductId) => productId],
   (state, productId) => state.deleteStatusById[productId] ?? "idle",
 );
 
 const selectProductDeleteError = createSelector(
-  [
-    selectProductsMutationsState,
-    (_: RootState, productId: ProductId) => productId,
-  ],
+  [selectProductsMutationsState, (_: RootState, productId: ProductId) => productId],
   (state, productId) => state.deleteErrorById[productId] ?? null,
 );
 
 const selectProductDetailsStatus = createSelector(
-  [
-    selectProductsDetailsState,
-    (_: RootState, productId: ProductId) => productId,
-  ],
+  [selectProductsDetailsState, (_: RootState, productId: ProductId) => productId],
   (state, productId) => state.statusById[productId] ?? "idle",
 );
 
 const selectProductDetailsError = createSelector(
-  [
-    selectProductsDetailsState,
-    (_: RootState, productId: ProductId) => productId,
-  ],
+  [selectProductsDetailsState, (_: RootState, productId: ProductId) => productId],
   (state, productId) => state.errorById[productId] ?? null,
 );
 

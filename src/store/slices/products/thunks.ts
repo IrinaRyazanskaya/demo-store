@@ -1,11 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
-import type {
-  ListParams,
-  NewProduct,
-  Product,
-  UpdateProduct,
-} from "../../../api/fake-store";
+import type { ListParams, NewProduct, Product, UpdateProduct } from "../../../api/fake-store";
 import {
   createProduct as createProductApi,
   deleteProduct as deleteProductApi,
@@ -37,18 +32,17 @@ function extractErrorMessage(error: unknown, fallback: string): string {
   return fallback;
 }
 
-const fetchProducts = createAsyncThunk<
-  Product[],
-  ListParams | undefined,
-  { rejectValue: string }
->("products/fetchAll", async (params = {}, { rejectWithValue }) => {
-  try {
-    const products = await getProducts(params);
-    return products;
-  } catch (error) {
-    return rejectWithValue(extractErrorMessage(error, fallbackMessages.fetchList));
-  }
-});
+const fetchProducts = createAsyncThunk<Product[], ListParams | undefined, { rejectValue: string }>(
+  "products/fetchAll",
+  async (params = {}, { rejectWithValue }) => {
+    try {
+      const products = await getProducts(params);
+      return products;
+    } catch (error) {
+      return rejectWithValue(extractErrorMessage(error, fallbackMessages.fetchList));
+    }
+  },
+);
 
 const fetchProductById = createAsyncThunk<Product, Product["id"], { rejectValue: string }>(
   "products/fetchById",

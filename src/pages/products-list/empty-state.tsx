@@ -10,4 +10,3 @@ export function EmptyState({ message }: EmptyStateProps) {
     </section>
   );
 }
-
