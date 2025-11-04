@@ -1,0 +1,143 @@
+.products-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-self: stretch;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.products-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.products-page__title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.products-page__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.products-page__filter {
+  cursor: pointer;
+
+  padding: 8px 16px;
+  border: 1px solid #cfcfcf;
+  border-radius: 20px;
+
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f1f1f;
+
+  background-color: #fff;
+
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.products-page__filter:hover {
+  background-color: #f2f2f2;
+}
+
+.products-page__filter_active {
+  border-color: #1f6feb;
+  color: #fff;
+  background-color: #1f6feb;
+}
+
+.products-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.products-page__state {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+
+  margin-top: 48px;
+
+  color: #4f4f4f;
+  text-align: center;
+}
+
+.products-page__state-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.products-page__state-description {
+  max-width: 420px;
+  margin: 0;
+}
+
+.products-page__retry {
+  cursor: pointer;
+
+  padding: 10px 24px;
+  border: none;
+  border-radius: 24px;
+
+  font-weight: 600;
+  color: #fff;
+
+  background-color: #1f6feb;
+
+  transition: opacity 0.2s ease;
+}
+
+.products-page__retry:hover {
+  opacity: 0.85;
+}
+
+.products-page__loader {
+  font-size: 16px;
+  color: #4f4f4f;
+  text-align: center;
+}
+
+.products-page__toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+@media (prefers-color-scheme: dark) {
+  .products-page {
+    color: #f5f5f5;
+  }
+
+  .products-page__filter {
+    border-color: #3c3c3c;
+    color: #f5f5f5;
+    background-color: #2f2f2f;
+  }
+
+  .products-page__filter:hover {
+    background-color: #3a3a3a;
+  }
+
+  .products-page__state {
+    color: #d4d4d4;
+  }
+
+  .products-page__loader {
+    color: #d4d4d4;
+  }
+}
