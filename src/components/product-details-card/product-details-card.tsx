@@ -9,6 +9,18 @@ type ProductDetailsCardProps = {
 
 export function ProductDetailsCard({ product, errorMessage = null }: ProductDetailsCardProps) {
   const hasError = Boolean(errorMessage);
+  const ratingRate = product.rating?.rate;
+  const ratingCount = product.rating?.count;
+  let ratingText = "Рейтинг пока недоступен";
+
+  if (
+    typeof ratingRate === "number" &&
+    Number.isFinite(ratingRate) &&
+    typeof ratingCount === "number" &&
+    Number.isFinite(ratingCount)
+  ) {
+    ratingText = `${ratingRate.toFixed(1)} / 5 · ${ratingCount} отзывов`;
+  }
 
   return (
     <section className="product-details-card">
@@ -36,14 +48,12 @@ export function ProductDetailsCard({ product, errorMessage = null }: ProductDeta
 
           <div className="product-details-card__meta-item">
             <span className="product-details-card__meta-term">Рейтинг</span>
-            <span className="product-details-card__meta-value">
-              {product.rating.rate.toFixed(1)} / 5 · {product.rating.count} отзывов
-            </span>
+            <span className="product-details-card__meta-value">{ratingText}</span>
           </div>
         </div>
 
         {hasError && (
-          <p className="product-details-card__inline-error" role="alert">
+          <p className="product-details-card__inline-error">
             {errorMessage}
           </p>
         )}

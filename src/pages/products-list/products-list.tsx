@@ -56,6 +56,10 @@ export function ProductsListPage() {
     dispatch(setFilter(nextFilter));
   };
 
+  const handleCreateProduct = () => {
+    navigate("/create-product");
+  };
+
   const handleCardOpen = (productId: ProductId) => {
     navigate(`/product/${productId}`);
   };
@@ -78,7 +82,11 @@ export function ProductsListPage() {
 
   return (
     <main className="products-page">
-      <Header currentFilter={filter} onFilterChange={handleFilterChange} />
+      <Header
+        currentFilter={filter}
+        onFilterChange={handleFilterChange}
+        onCreateProduct={handleCreateProduct}
+      />
 
       {isLoadingFailed && <ErrorState error={loadingError} onRetry={handleRetry} />}
 
