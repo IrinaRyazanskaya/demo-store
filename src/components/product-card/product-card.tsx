@@ -45,9 +45,6 @@ export function ProductCard({
   };
 
   const className = `product-card${isDeleting ? " product-card_disabled" : ""}`;
-  const likeButtonClassName = `product-card__icon-button product-card__icon-button_like${
-    liked ? " product-card__icon-button_like_active" : ""
-  }`;
 
   return (
     <article className={className} onClick={handleCardClick}>
@@ -65,7 +62,7 @@ export function ProductCard({
       <div className="product-card__footer">
         <span className="product-card__price">${product.price.toFixed(2)}</span>
         <div className="product-card__actions">
-          <button type="button" className={likeButtonClassName} onClick={handleLikeClick}>
+          <button type="button" className="product-card__icon-button" onClick={handleLikeClick}>
             <img
               className="product-card__icon"
               src={liked ? likeActiveIcon : likeIcon}
@@ -74,7 +71,7 @@ export function ProductCard({
           </button>
           <button
             type="button"
-            className="product-card__icon-button product-card__icon-button_delete"
+            className="product-card__icon-button"
             disabled={isDeleting}
             onClick={handleDeleteClick}
           >

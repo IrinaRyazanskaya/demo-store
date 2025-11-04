@@ -15,7 +15,9 @@
 
   background-color: #fff;
 
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .product-card:hover {
@@ -104,32 +106,20 @@
 
   background: transparent;
 
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
-.product-card__icon-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-.product-card__icon-button:hover:not(:disabled) {
-  background-color: rgb(0 0 0 / 5%);
+.product-card__icon-button:focus,
+.product-card__icon-button:focus-visible,
+.product-card__icon-button:active {
+  outline: none;
+  box-shadow: none;
 }
 
 .product-card__icon {
   display: inline-block;
   width: 20px;
   height: 20px;
-}
-
-.product-card__icon-button_like {
-  color: #b0b0b0;
-}
-
-.product-card__icon-button_like.product-card__icon-button_like_active {
-  color: #ff4d67;
-}
-
-.product-card__icon-button_delete {
-  color: #d9534f;
 }
