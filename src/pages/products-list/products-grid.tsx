@@ -1,5 +1,5 @@
 import type { Product } from "../../api/fake-store";
-import { Card } from "../../components/card";
+import { ProductCard } from "../../components/product-card";
 import type { ProductId } from "../../store/slices/products";
 import type { AsyncStatus } from "../../store/slices/products/types";
 
@@ -31,7 +31,7 @@ export function ProductsGrid({
       )}
       <section className="products-page__grid">
         {products.map((product) => (
-          <Card
+          <ProductCard
             key={product.id}
             product={product}
             liked={Boolean(likedIds[product.id])}

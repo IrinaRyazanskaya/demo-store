@@ -5,9 +5,9 @@ import deleteIcon from "./icons/delete.svg";
 import likeActiveIcon from "./icons/like-active.svg";
 import likeIcon from "./icons/like.svg";
 
-import "./card.css";
+import "./product-card.css";
 
-type CardProps = {
+type ProductCardProps = {
   product: Product;
   liked: boolean;
   isDeleting?: boolean;
@@ -16,14 +16,14 @@ type CardProps = {
   onOpenDetails?: () => void;
 };
 
-export function Card({
+export function ProductCard({
   product,
   liked,
   isDeleting = false,
   onToggleLike,
   onDelete,
   onOpenDetails,
-}: CardProps) {
+}: ProductCardProps) {
   const handleLikeClick = (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
     event.preventDefault();
