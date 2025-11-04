@@ -1,18 +1,22 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 import { fallbackMessages, fetchProducts } from "./thunks";
-import type { AsyncStatus, ProductsFilter } from "./types";
+import type { AsyncStatus, ProductsCategoryFilter, ProductsFilter } from "./types";
 
 type ProductsListState = {
   status: AsyncStatus;
   error: string | null;
   filter: ProductsFilter;
+  searchQuery: string;
+  category: ProductsCategoryFilter;
 };
 
 const initialState: ProductsListState = {
   status: "idle",
   error: null,
   filter: "all",
+  searchQuery: "",
+  category: "all",
 };
 
 const productsList = createSlice({
@@ -21,6 +25,12 @@ const productsList = createSlice({
   reducers: {
     setFilter(state, action: PayloadAction<ProductsFilter>) {
       state.filter = action.payload;
+    },
+    setSearchQuery(state, action: PayloadAction<string>) {
+      state.searchQuery = action.payload;
+    },
+    setCategoryFilter(state, action: PayloadAction<ProductsCategoryFilter>) {
+      state.category = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -41,5 +51,5 @@ const productsList = createSlice({
 });
 
 export type { ProductsListState };
-export const { setFilter } = productsList.actions;
+export const { setFilter, setSearchQuery, setCategoryFilter } = productsList.actions;
 export const productsListReducer = productsList.reducer;

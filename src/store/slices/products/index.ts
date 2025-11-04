@@ -5,7 +5,7 @@ import type { Product } from "../../../api/fake-store";
 import { productsEntitiesReducer } from "./entities";
 import type { ProductsEntitiesState } from "./entities";
 import { productsFavoritesReducer, toggleLike } from "./favorites";
-import { productsListReducer, setFilter } from "./list";
+import { productsListReducer, setCategoryFilter, setFilter, setSearchQuery } from "./list";
 import { productsMutationsReducer, resetCreateState, resetProductMutations } from "./mutations";
 import {
   createProduct,
@@ -14,7 +14,7 @@ import {
   fetchProducts,
   updateProduct,
 } from "./thunks";
-import type { ProductsFilter, ProductId } from "./types";
+import type { ProductsCategoryFilter, ProductsFilter, ProductId } from "./types";
 import { productsDetailsReducer } from "./details";
 
 const productsReducer = combineReducers({
@@ -59,18 +59,44 @@ const selectProductById = createSelector(
 const selectFilter = createSelector(selectProductsListState, (state) => state.filter);
 const selectListStatus = createSelector(selectProductsListState, (state) => state.status);
 const selectListError = createSelector(selectProductsListState, (state) => state.error);
+const selectSearchQuery = createSelector(selectProductsListState, (state) => state.searchQuery);
+const selectCategoryFilter = createSelector(selectProductsListState, (state) => state.category);
 
 const selectLikedIds = createSelector(selectProductsFavoritesState, (state) => state.likedIds);
 const selectFavoriteProducts = createSelector([selectAllProducts, selectLikedIds], (products, likes) => {
   return products.filter((product) => Boolean(likes[product.id]));
 });
 
-const selectVisibleProducts = createSelector(
+const selectProductsByPrimaryFilter = createSelector(
   [selectFilter, selectAllProducts, selectFavoriteProducts],
   (filter, allProducts, favoriteProducts) => {
     return filter === "favorites" ? favoriteProducts : allProducts;
   },
 );
+
+const selectVisibleProducts = createSelector(
+  [selectProductsByPrimaryFilter, selectSearchQuery, selectCategoryFilter],
+  (products, searchQuery, category) => {
+    const normalizedQuery = searchQuery.trim().toLowerCase();
+    return products.filter((product) => {
+      const matchesCategory = category === "all" || product.category === category;
+      const matchesSearch =
+        normalizedQuery.length === 0 ||
+        product.title.toLowerCase().includes(normalizedQuery);
+      return matchesCategory && matchesSearch;
+    });
+  },
+);
+
+const selectAvailableCategories = createSelector(selectAllProducts, (products) => {
+  const categories = new Set<string>();
+  products.forEach((product) => {
+    if (product.category) {
+      categories.add(product.category);
+    }
+  });
+  return Array.from(categories).sort((a, b) => a.localeCompare(b));
+});
 
 const selectCreateStatus = createSelector(
   selectProductsMutationsState,
@@ -135,6 +161,8 @@ export {
   deleteProduct,
   toggleLike,
   setFilter,
+  setSearchQuery,
+  setCategoryFilter,
   resetCreateState,
   resetProductMutations,
   selectProductsState,
@@ -148,6 +176,9 @@ export {
   selectProductIds,
   selectProductById,
   selectFilter,
+  selectSearchQuery,
+  selectCategoryFilter,
+  selectAvailableCategories,
   selectVisibleProducts,
   selectLikedIds,
   selectFavoriteProducts,
@@ -163,4 +194,4 @@ export {
   selectProductDetailsError,
 };
 
-export type { ProductsFilter, ProductId, ProductsFeatureState };
+export type { ProductsFilter, ProductsCategoryFilter, ProductId, ProductsFeatureState };

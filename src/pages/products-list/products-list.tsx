@@ -10,15 +10,21 @@ import {
   deleteProduct,
   fetchProducts,
   selectFilter,
+  selectSearchQuery,
+  selectCategoryFilter,
+  selectAvailableCategories,
   selectLikedIds,
   selectListError,
   selectListStatus,
   selectProductsMutationsState,
   selectVisibleProducts,
   setFilter,
+  setSearchQuery,
+  setCategoryFilter,
   toggleLike,
   type ProductId,
   type ProductsFilter,
+  type ProductsCategoryFilter,
 } from "../../store/slices/products";
 import { useDispatch, useSelector } from "../../store";
 
@@ -35,6 +41,9 @@ export function ProductsListPage() {
 
   const products = useSelector(selectVisibleProducts);
   const filter = useSelector(selectFilter);
+  const searchQuery = useSelector(selectSearchQuery);
+  const categoryFilter = useSelector(selectCategoryFilter);
+  const availableCategories = useSelector(selectAvailableCategories);
   const likedIds = useSelector(selectLikedIds);
 
   const loadingStatus = useSelector(selectListStatus);
@@ -54,6 +63,14 @@ export function ProductsListPage() {
 
   const handleFilterChange = (nextFilter: ProductsFilter) => {
     dispatch(setFilter(nextFilter));
+  };
+
+  const handleSearchChange = (value: string) => {
+    dispatch(setSearchQuery(value));
+  };
+
+  const handleCategoryChange = (nextCategory: ProductsCategoryFilter) => {
+    dispatch(setCategoryFilter(nextCategory));
   };
 
   const handleCreateProduct = () => {
@@ -79,6 +96,21 @@ export function ProductsListPage() {
   const deleteStatusById = mutations.deleteStatusById ?? {};
   const deleteErrorById = mutations.deleteErrorById ?? {};
   const hasDeleteErrors = Object.values(deleteErrorById).some(Boolean);
+  const trimmedQuery = searchQuery.trim();
+  const isSearchApplied = trimmedQuery.length > 0;
+  const isCategoryApplied = categoryFilter !== "all";
+  const emptyStateMessage = (() => {
+    if (isSearchApplied && isCategoryApplied) {
+      return `По запросу "${trimmedQuery}" в категории "${categoryFilter}" ничего не найдено.`;
+    }
+    if (isSearchApplied) {
+      return `По запросу "${trimmedQuery}" ничего не найдено.`;
+    }
+    if (isCategoryApplied) {
+      return `В категории "${categoryFilter}" пока нет продуктов.`;
+    }
+    return EMPTY_STATE_MESSAGES[filter];
+  })();
 
   return (
     <main className="products-page">
@@ -86,6 +118,11 @@ export function ProductsListPage() {
         currentFilter={filter}
         onFilterChange={handleFilterChange}
         onCreateProduct={handleCreateProduct}
+        searchQuery={searchQuery}
+        categoryFilter={categoryFilter}
+        categories={availableCategories}
+        onSearchChange={handleSearchChange}
+        onCategoryChange={handleCategoryChange}
       />
 
       {isLoadingFailed && <ErrorState error={loadingError} onRetry={handleRetry} />}
@@ -93,7 +130,7 @@ export function ProductsListPage() {
       {!isLoadingFailed && isInitialLoading && <LoadingState />}
 
       {!isLoadingFailed && !isInitialLoading && isEmpty && (
-        <EmptyState message={EMPTY_STATE_MESSAGES[filter]} />
+        <EmptyState message={emptyStateMessage} />
       )}
 
       {!isLoadingFailed && !isInitialLoading && !isEmpty && (
