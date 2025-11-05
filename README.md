@@ -1,83 +1,105 @@
-# React + TypeScript + Vite
+# Demo Store - витрина товаров 🛒
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Demo Store - одностраничное приложение-магазин, подключенное к публичному Fake Store API. Проект
+показывает, как организовать каталог товаров, управление избранным и добавление новых позиций без
+перезагрузки страницы.
 
-Currently, two official plugins are available:
+## ✨ Ключевые возможности
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react)
-  uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in
-  [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc)
-  uses [SWC](https://swc.rs/) for Fast Refresh
+- Живой каталог товаров с загрузкой данных из Fake Store API и понятными состояниями загрузки и
+  ошибок.
+- Интерактивные фильтры: поиск по названию, выбор категории и переключение между общим списком и
+  избранным.
+- Карточки товаров с лайками, мгновенным удалением и переходом к странице с подробной информацией.
+- Форма создания продукта с валидацией полей и автоматическим переходом к созданной карточке.
 
-## React Compiler
+## 🛠️ Технологический стек
 
-The React Compiler is not enabled on this template because of its impact on dev & build
-performances. To add it, see
-[this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React, TypeScript, React Router, Redux Toolkit
+- **Инструменты сборки:** Node.js, NPM, Vite
+- **UI и стиль:** CSS, Flexbox, CSS Grid, кастомные контролы, система классов по БЭМ
+- **Качество кода:** форматирование через Prettier, статический анализ ESLint и Stylelint
 
-## Expanding the ESLint configuration
+## 🚀 Установка и запуск
 
-If you are developing a production application, we recommend updating the configuration to enable
-type-aware lint rules:
+1. Установите Node.js версии 22 LTS или новее.
+2. Склонируйте репозиторий и перейдите в папку проекта:
 
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
+   ```bash
+   git clone https://github.com/IrinaRyazanskaya/demo-store.git
+   cd demo-store
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+3. Установите зависимости:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+   ```bash
+   npm install
+   ```
+
+4. Запустите приложение локально (Vite автоматически откроет браузер):
+
+   ```bash
+   npm run dev
+   ```
+
+5. Соберите production-бандл и проверьте его локально:
+
+   ```bash
+   npm run build
+   npm run preview
+   ```
+
+6. Дополнительные команды для контроля качества:
+
+   ```bash
+   npm run format          # Автоформатирование с помощью Prettier
+   npm run lint            # Комплексная проверка линтерами
+   npm run lint:ts         # Проверка кода линтером ESLint
+   npm run lint:styles     # Проверка стилей линтером Stylelint
+   npm run lint-fix        # Автоматическое исправление ошибок линтинга
+   npm run lint-fix:ts     # Автоисправление замечаний ESLint
+   npm run lint-fix:styles # Автоисправление замечаний Stylelint
+   ```
+
+## 📁 Структура проекта
+
+```text
+demo-store/
+├── src/
+│   ├── api/
+│   │   └── fake-store/              # Клиент к Fake Store API и типы данных
+│   ├── components/                  # Переиспользуемые UI-компоненты
+│   ├── pages/                       # Страницы списка, создания и просмотра товара
+│   ├── store/                       # Состояния приложения
+│   ├── app.tsx                      # Корневой компонент с роутингом
+│   ├── main.tsx                     # Точка входа, подключение Redux и Router
+│   └── index.css                    # Базовые стили и глобальные настройки
+├── public/                          # Статические ресурсы Vite
+├── package.json                     # Скрипты, зависимости и метаданные проекта
+├── vite.config.ts                   # Настройки сборщика Vite
+├── tsconfig.json                    # Настройки TypeScript
+├── tsconfig.app.json                # Настройки TypeScript для фронтенда
+├── tsconfig.node.json               # Настройки TypeScript для конфигов
+├── eslint.config.mjs                # Правила линтинга JS/TS
+├── .editorconfig                    # Единые правила оформления кода
+├── .gitignore                       # Игнорируемые Git-ом файлы
+├── .prettierignore                  # Исключения для Prettier
+├── .prettierrc.json                 # Конфигурация Prettier
+├── .stylelintrc.json                # Правила линтинга стилей
+└── .prettierrc.json                 # Настройки автоформатирования
 ```
 
-You can also install
-[eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x)
-and
-[eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom)
-for React-specific lint rules:
+## 💡 Что реализовано / изучено
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+- Построена витрина товаров на **React + TypeScript** с фильтрацией и управлением избранным.
+- Настроен **Redux Toolkit** для управления состоянием приложения.
+- Разработана форма создания товара с полной валидацией и автопереходом к карточке.
+- Реализована унифицированная обработка ошибок и загрузки, что делает интерфейс понятным для
+  пользователя.
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+## 📚 Решённые задачи и технические челленджи
+
+- **Стабильная работа с внешним API:** создан универсальный HttpClient с обработкой query-параметров
+  и статусов ответов.
+- **Понятные UX-состояния:** отображаются пустые, ошибочные и загрузочные экраны, чтобы пользователь
+  всегда понимал, что происходит.
