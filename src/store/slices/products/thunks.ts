@@ -1,19 +1,17 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
-import type { ListParams, NewProduct, Product, UpdateProduct } from "../../../api/fake-store";
+import type { ListParams, NewProduct, Product } from "../../../api/fake-store";
 import {
   createProduct as createProductApi,
   deleteProduct as deleteProductApi,
   getProductById,
   getProducts,
-  updateProduct as updateProductApi,
 } from "../../../api/fake-store";
 
 const fallbackMessages = {
   fetchList: "Не удалось получить список продуктов",
   fetchById: "Не удалось получить данные продукта",
   create: "Не удалось создать продукт",
-  update: "Не удалось обновить продукт",
   delete: "Не удалось удалить продукт",
 } as const;
 
@@ -68,19 +66,6 @@ const createProduct = createAsyncThunk<Product, NewProduct, { rejectValue: strin
   },
 );
 
-const updateProduct = createAsyncThunk<
-  Product,
-  { id: Product["id"]; changes: UpdateProduct },
-  { rejectValue: string }
->("products/update", async ({ id, changes }, { rejectWithValue }) => {
-  try {
-    const product = await updateProductApi(id, changes);
-    return product;
-  } catch (error) {
-    return rejectWithValue(extractErrorMessage(error, fallbackMessages.update));
-  }
-});
-
 const deleteProduct = createAsyncThunk<Product["id"], Product["id"], { rejectValue: string }>(
   "products/delete",
   async (id, { rejectWithValue }) => {
@@ -97,7 +82,6 @@ export {
   fetchProducts,
   fetchProductById,
   createProduct,
-  updateProduct,
   deleteProduct,
   fallbackMessages,
 };

@@ -1,5 +1,5 @@
 import { fakeStoreHttp } from "./http-client";
-import type { Product, NewProduct, UpdateProduct, ListParams } from "./types";
+import type { Product, NewProduct, ListParams } from "./types";
 
 export async function getProducts(params: ListParams = {}): Promise<Product[]> {
   const { limit, sort } = params;
@@ -28,10 +28,6 @@ export async function getProductById(id: number): Promise<Product> {
 
 export async function createProduct(payload: NewProduct): Promise<Product> {
   return fakeStoreHttp.post<Product>("/products", payload);
-}
-
-export async function updateProduct(id: number, payload: UpdateProduct): Promise<Product> {
-  return fakeStoreHttp.put<Product>(`/products/${id}`, payload);
 }
 
 export async function deleteProduct(id: number): Promise<{ id: number }> {

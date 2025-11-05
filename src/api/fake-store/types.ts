@@ -21,8 +21,6 @@ export type NewProduct = {
   category: string;
 };
 
-export type UpdateProduct = Partial<NewProduct>;
-
 export type ListParams = {
   limit?: number;
   sort?: "asc" | "desc";

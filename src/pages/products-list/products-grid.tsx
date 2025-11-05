@@ -6,7 +6,7 @@ import type { AsyncStatus } from "../../store/slices/products/types";
 type ProductsGridProps = {
   products: Array<Product>;
   likedIds: Record<ProductId, boolean>;
-  deleteStatusById: Partial<Record<number, AsyncStatus>>;
+  deleteStatusById: Partial<Record<ProductId, AsyncStatus>>;
   hasDeleteErrors: boolean;
   onToggleLike: (id: ProductId) => void;
   onDelete: (id: ProductId) => void;

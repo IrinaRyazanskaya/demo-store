@@ -2,13 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 import type { Product } from "../../../api/fake-store";
 import type { ProductId } from "./types";
-import {
-  createProduct,
-  deleteProduct,
-  fetchProductById,
-  fetchProducts,
-  updateProduct,
-} from "./thunks";
+import { createProduct, deleteProduct, fetchProductById, fetchProducts } from "./thunks";
 
 type ProductsEntitiesState = {
   byId: Record<ProductId, Product>;
@@ -55,9 +49,6 @@ const productsEntities = createSlice({
         upsertOne(state, action.payload);
       })
       .addCase(createProduct.fulfilled, (state, action) => {
-        upsertOne(state, action.payload);
-      })
-      .addCase(updateProduct.fulfilled, (state, action) => {
         upsertOne(state, action.payload);
       })
       .addCase(deleteProduct.fulfilled, (state, action) => {

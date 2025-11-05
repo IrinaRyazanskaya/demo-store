@@ -6,14 +6,8 @@ import { productsEntitiesReducer } from "./entities";
 import type { ProductsEntitiesState } from "./entities";
 import { productsFavoritesReducer, toggleLike } from "./favorites";
 import { productsListReducer, setCategoryFilter, setFilter, setSearchQuery } from "./list";
-import { productsMutationsReducer, resetCreateState, resetProductMutations } from "./mutations";
-import {
-  createProduct,
-  deleteProduct,
-  fetchProductById,
-  fetchProducts,
-  updateProduct,
-} from "./thunks";
+import { productsMutationsReducer, resetCreateState } from "./mutations";
+import { createProduct, deleteProduct, fetchProductById, fetchProducts } from "./thunks";
 import type { ProductsCategoryFilter, ProductsFilter, ProductId } from "./types";
 import { productsDetailsReducer } from "./details";
 
@@ -112,16 +106,6 @@ const selectCreateError = createSelector(
   (state) => state.createError,
 );
 
-const selectProductUpdateStatus = createSelector(
-  [selectProductsMutationsState, (_: RootState, productId: ProductId) => productId],
-  (state, productId) => state.updateStatusById[productId] ?? "idle",
-);
-
-const selectProductUpdateError = createSelector(
-  [selectProductsMutationsState, (_: RootState, productId: ProductId) => productId],
-  (state, productId) => state.updateErrorById[productId] ?? null,
-);
-
 const selectProductDeleteStatus = createSelector(
   [selectProductsMutationsState, (_: RootState, productId: ProductId) => productId],
   (state, productId) => state.deleteStatusById[productId] ?? "idle",
@@ -147,14 +131,12 @@ export {
   fetchProducts,
   fetchProductById,
   createProduct,
-  updateProduct,
   deleteProduct,
   toggleLike,
   setFilter,
   setSearchQuery,
   setCategoryFilter,
   resetCreateState,
-  resetProductMutations,
   selectProductsState,
   selectProductsEntitiesState,
   selectProductsListState,
@@ -176,8 +158,6 @@ export {
   selectListError,
   selectCreateStatus,
   selectCreateError,
-  selectProductUpdateStatus,
-  selectProductUpdateError,
   selectProductDeleteStatus,
   selectProductDeleteError,
   selectProductDetailsStatus,

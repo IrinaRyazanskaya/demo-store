@@ -48,7 +48,6 @@ export function ProductsListPage() {
 
   const loadingStatus = useSelector(selectListStatus);
   const loadingError = useSelector(selectListError);
-
   const mutations = useSelector(selectProductsMutationsState);
 
   useEffect(() => {
